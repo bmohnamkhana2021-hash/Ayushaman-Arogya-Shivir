@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FF1E7A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Ayushman Arogya Shivir — Entry Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Sticky App Bar -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2l4 4" />
+              <path d="M17 7l3-3" />
+              <path d="M19 9L8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5" />
+              <path d="M9 11l4 4" />
+              <path d="M5 19l-3 3" />
+              <path d="M14 4l6 6" />
+            </svg>
+          </div>
+          <div>
+            <h1>Ayushman Arogya Shivir</h1>
+            <p class="subtitle">RI Due /over due Status</p>
+          </div>
+        </div>
+        <div class="progress-badge" id="progressBadge" aria-live="polite">
+          <span class="dot"></span>
+          <span id="stepCounterText">Page 1 / 4</span>
+        </div>
+      </div>
+
+      <!-- Multi-Page Stepper Bar -->
+      <div class="wizard-progress-wrap">
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill" style="width: 25%;"></div>
+        </div>
+        <nav class="step-pills" id="stepPills" aria-label="NIS form pages">
+          <button type="button" class="step-pill active" data-step="0">1. NIS Birth–14w</button>
+          <button type="button" class="step-pill" data-step="1">2. NIS 9–24m</button>
+          <button type="button" class="step-pill" data-step="2">3. NIS 5–16y &amp; HPV</button>
+          <button type="button" class="step-pill" data-step="3">4. Review</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Multi-Page Entry Form -->
+    <main class="main-content" id="entryView">
+      <div class="alert-banner" id="pendingSyncBanner" hidden>
+        <div class="pending-banner-row">
+          <span><strong id="pendingSyncCount">0</strong> offline submission(s) waiting to sync to Supabase.</span>
+          <button type="button" class="btn-primary btn-sm" id="syncPendingBtn">Sync Now</button>
+        </div>
+      </div>
+
+      <form id="immunizationForm" novalidate>
+        <!-- Page 1: Centre & NIS Birth–14w -->
+        <section class="wizard-page" data-page="0" aria-labelledby="facilityHeading">
+          <div class="card facility-card">
+            <div class="card-header-row">
+              <div>
+                <span class="section-kicker">Facility</span>
+                <h2 id="facilityHeading">Name of AAM/SC <span class="req-star" aria-label="required">*</span></h2>
+              </div>
+              <span class="status-chip" id="facilityStatusChip">Required</span>
+            </div>
+
+            <button type="button" class="centre-picker-trigger" id="openCentrePicker" aria-haspopup="dialog" aria-expanded="false">
+              <span class="picker-value placeholder" id="selectedCentreDisplay">Tap to choose AAM / SC centre...</span>
+              <span class="picker-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <input type="hidden" id="centreInput" name="Name of AAM/SC" required />
+            <p class="field-error" id="centreError" role="alert" hidden>Please select a Name of AAM/SC before continuing.</p>
+          </div>
+
+          <div id="nisPage0Mount" class="fields-container"></div>
+        </section>
+
+        <!-- Page 2: NIS 9–24 Months -->
+        <section class="wizard-page" data-page="1" hidden></section>
+
+        <!-- Page 3: NIS 5–16 Years, Catch-up & HPV -->
+        <section class="wizard-page" data-page="2" hidden></section>
+
+        <!-- Page 4: Review & Submit -->
+        <section class="wizard-page review-page" data-page="3" hidden>
+          <div class="card review-hero-card">
+            <div class="review-hero-top">
+              <div>
+                <span class="section-kicker">Page 4 of 4 &bull; Final Check</span>
+                <h2>Review &amp; Submit</h2>
+              </div>
+              <span class="review-ready-pill">Ready</span>
+            </div>
+            <div class="review-centre-strip">
+              <div class="review-centre-meta">
+                <span>AAM / SC</span>
+                <strong id="reviewCentreName">—</strong>
+              </div>
+              <button type="button" class="chip-action edit" data-jump-step="0">Change</button>
+            </div>
+          </div>
+
+          <div id="reviewSectionsContainer" class="review-sections"></div>
+        </section>
+      </form>
+    </main>
+
+    <!-- Sticky Bottom Navigation Bar -->
+    <footer class="bottom-bar" id="bottomActionBar">
+      <div class="bottom-summary">
+        <span class="summary-label" id="bottomCentreLabel">No centre selected</span>
+        <span class="summary-total">Total count: <strong id="totalDosesValue">0</strong></span>
+      </div>
+      <div class="bottom-buttons">
+        <button type="button" class="btn-secondary" id="prevBtn">Clear</button>
+        <button type="button" class="btn-primary" id="nextBtn">Next &rarr;</button>
+        <button type="submit" form="immunizationForm" class="btn-primary" id="saveEntryBtn" hidden>
+          <span id="saveBtnLabel">Submit Entry</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile Bottom Sheet: AAM/SC Centre Picker -->
+  <div class="sheet-backdrop" id="centreSheetBackdrop" hidden>
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <div>
+          <h3 id="sheetTitle">Select Name of AAM/SC</h3>
+          <p class="muted-text">37 Sub-Centres / AAM Facilities</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeCentreSheet" aria-label="Close centre picker">&times;</button>
+      </div>
+      <div class="sheet-search-wrap">
+        <input type="search" id="centreSearchInput" placeholder="Search centre name..." autocomplete="off" aria-label="Search AAM or SC centre" />
+      </div>
+      <ul class="centre-list" id="centreList" role="listbox" aria-label="AAM/SC Centres"></ul>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (Clear) -->
+  <div class="modal-backdrop" id="confirmModalBackdrop" hidden>
+    <div class="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+      <h3 id="confirmTitle">Confirm Action</h3>
+      <p id="confirmMessage" class="muted-text"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="btn-primary" id="confirmProceedBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submission Confirmation Modal -->
+  <div class="modal-backdrop" id="submissionModalBackdrop" hidden>
+    <div class="submission-modal" role="dialog" aria-modal="true" aria-labelledby="submissionTitle" aria-describedby="submissionSubtitle">
+      <div class="submission-icon" id="submissionIcon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h3 id="submissionTitle">Submission Confirmed</h3>
+      <p class="muted-text" id="submissionSubtitle">Your report has been saved.</p>
+      <div class="submission-summary">
+        <div class="submission-stat">
+          <span>AAM / SC Centre</span>
+          <strong id="submissionCentreName">—</strong>
+        </div>
+        <div class="submission-stat">
+          <span>Total Count</span>
+          <strong id="submissionTotalCount">0</strong>
+        </div>
+      </div>
+      <button type="button" class="btn-primary submission-okay-btn" id="submissionOkayBtn">Okay</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
